@@ -3,18 +3,18 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Login - Formulario Responsivo</title>
-    <link rel="stylesheet" href="styles.css">
+    <title>Registro - Formulario Responsivo</title>
+    <link rel="stylesheet" href="../css/register-styles.css">
 </head>
 <body>
     <div class="container">
-        <div class="login-card">
-            <div class="login-header">
-                <h1>Iniciar Sesión</h1>
-                <p>Bienvenido de vuelta</p>
+        <div class="register-card">
+            <div class="register-header">
+                <h1>Crear Cuenta</h1>
+                <p>Únete a nuestra comunidad</p>
             </div>
             
-            <form id="loginForm" class="login-form">
+            <form id="registerForm" class="register-form">
                 <div class="form-group">
                     <label for="email">Email</label>
                     <input 
@@ -39,17 +39,29 @@
                     <span class="error-message" id="passwordError"></span>
                 </div>
                 
+                <div class="form-group">
+                    <label for="confirmPassword">Confirmar Contraseña</label>
+                    <input 
+                        type="password" 
+                        id="confirmPassword" 
+                        name="confirmPassword" 
+                        placeholder="Confirma tu contraseña"
+                        required
+                    >
+                    <span class="error-message" id="confirmPasswordError"></span>
+                </div>
+                
                 <button type="submit" class="submit-btn">
-                    <span>Iniciar Sesión</span>
+                    <span>Crear Cuenta</span>
                 </button>
             </form>
             
-            <div class="login-footer">
-                <p>¿No tienes una cuenta? <a href="register.html" class="register-link">Regístrate aquí</a></p>
+            <div class="register-footer">
+                <p>¿Ya tienes una cuenta? <a href="login.html" class="login-link">Inicia sesión aquí</a></p>
             </div>
         </div>
     </div>
     
-    <script src="script.js"></script>
+    <script src="../js/register.js"></script>
 </body>
 </html> 

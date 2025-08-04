@@ -13,15 +13,32 @@ Este proyecto incluye formularios responsivos de login y registro con una API ba
 ## 📁 Estructura del Proyecto
 
 ```
-├── index.html              # Formulario de login
-├── register.html           # Formulario de registro
-├── styles.css              # Estilos del login
-├── register-styles.css     # Estilos del registro
-├── script.js               # JavaScript del login
-├── register-script.js      # JavaScript del registro
-├── server.js               # Servidor Express
-├── package.json            # Dependencias del proyecto
-└── README.md               # Este archivo
+├── backend/                # Backend Node.js/Express
+│   ├── routes/             # Rutas de la API
+│   │   ├── auth.js         # Rutas de autenticación
+│   │   └── health.js       # Rutas de health check
+│   ├── utils/              # Utilidades
+│   │   └── passwordValidator.js # Validador de contraseñas
+│   ├── tests/              # Pruebas del backend
+│   │   ├── login.test.js   # Pruebas del endpoint login
+│   │   ├── bcrypt.test.js  # Pruebas de bcrypt
+│   │   └── passwordValidator.test.js # Pruebas de validación
+│   ├── server.js           # Configuración del servidor
+│   └── index.js            # Punto de entrada del servidor
+├── frontend/               # Frontend HTML/CSS/JS
+│   ├── pages/              # Páginas HTML
+│   │   ├── login.html      # Formulario de login
+│   │   └── register.html   # Formulario de registro
+│   ├── css/                # Estilos
+│   │   ├── styles.css      # Estilos del login
+│   │   └── register-styles.css # Estilos del registro
+│   └── js/                 # Lógica JavaScript
+│       ├── login.js        # Lógica del login
+│       └── register.js     # Lógica del registro
+├── package.json            # Dependencias y scripts
+├── jest.config.js          # Configuración de Jest
+├── jest.setup.js           # Setup de Jest
+└── .gitignore              # Archivos a ignorar
 ```
 
 ## 🛠️ Instalación
@@ -123,7 +140,19 @@ Autentica un usuario existente.
 - **Frontend:** HTML5, CSS3, JavaScript (ES6+)
 - **Backend:** Node.js, Express.js
 - **Middleware:** body-parser, cors
+- **Seguridad:** bcrypt (hash de contraseñas)
+- **Testing:** Jest, Supertest
 - **Desarrollo:** nodemon (para desarrollo)
+
+## Desarrollo con nodemon
+npm run dev
+
+# Ejecutar pruebas
+npm test
+
+# Pruebas con coverage
+npm run test:coverage 
+
 
 ## 📝 Notas de Desarrollo
 
@@ -132,10 +161,13 @@ Autentica un usuario existente.
 - Las contraseñas no se devuelven en las respuestas por seguridad
 - CORS habilitado para desarrollo local
 
+
 ## 🚀 Próximos Pasos
 
+- [x] ✅ Implementar hash de contraseñas (bcrypt)
+- [x] ✅ Agregar pruebas unitarias con Jest
+- [x] ✅ Reorganizar estructura modular
 - [ ] Integrar base de datos (MongoDB/PostgreSQL)
-- [ ] Implementar hash de contraseñas (bcrypt)
 - [ ] Agregar autenticación JWT
 - [ ] Implementar validación de email único
 - [ ] Agregar recuperación de contraseña

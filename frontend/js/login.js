@@ -4,6 +4,7 @@ const emailInput = document.getElementById('email');
 const passwordInput = document.getElementById('password');
 const emailError = document.getElementById('emailError');
 const passwordError = document.getElementById('passwordError');
+const errorMessage = document.getElementById('errorMessage');
 const submitBtn = document.querySelector('.submit-btn');
 
 // Función para validar email
@@ -22,6 +23,20 @@ function showError(element, message) {
 function hideError(element) {
     element.textContent = '';
     element.style.display = 'none';
+}
+
+// Función para mostrar error del servidor
+function showServerError(message) {
+    errorMessage.textContent = message;
+    errorMessage.classList.add('show');
+    errorMessage.style.display = 'block';
+}
+
+// Función para ocultar error del servidor
+function hideServerError() {
+    errorMessage.textContent = '';
+    errorMessage.classList.remove('show');
+    errorMessage.style.display = 'none';
 }
 
 // Función para validar campo
@@ -53,6 +68,8 @@ emailInput.addEventListener('input', function() {
         validateEmail, 
         'Por favor, ingresa un email válido'
     );
+    // Ocultar error del servidor cuando el usuario escriba
+    hideServerError();
 });
 
 // Validación en tiempo real para contraseña
@@ -63,6 +80,8 @@ passwordInput.addEventListener('input', function() {
         null, 
         null
     );
+    // Ocultar error del servidor cuando el usuario escriba
+    hideServerError();
 });
 
 // Validación al perder el foco
@@ -105,6 +124,9 @@ loginForm.addEventListener('submit', function(e) {
     
     // Si todos los campos son válidos, procesar el login
     if (isEmailValid && isPasswordValid) {
+        // Ocultar errores previos
+        hideServerError();
+        
         // Mostrar estado de carga
         submitBtn.classList.add('loading');
         submitBtn.disabled = true;
@@ -125,15 +147,18 @@ loginForm.addEventListener('submit', function(e) {
         .then(response => response.json())
         .then(data => {
             if (data.success) {
+                // Login exitoso
+                hideServerError();
                 alert('¡Login exitoso! Redirigiendo...');
                 loginForm.reset();
             } else {
-                alert('Error en el login: ' + data.message);
+                // Error del servidor
+                showServerError(data.message || 'Error en el login');
             }
         })
         .catch(error => {
             console.error('Error:', error);
-            alert('Error de conexión. Intenta nuevamente.');
+            showServerError('Error de conexión. Intenta nuevamente.');
         })
         .finally(() => {
             // Remover estado de carga
@@ -148,6 +173,8 @@ function clearErrorsOnFocus(input, errorElement) {
     input.addEventListener('focus', function() {
         this.classList.remove('error');
         hideError(errorElement);
+        // También ocultar error del servidor cuando el usuario empiece a escribir
+        hideServerError();
     });
 }
 
